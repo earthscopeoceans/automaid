@@ -80,7 +80,7 @@ At the end of each run, flat symlink mirrors of waveform files are refreshed in
 symlinks are refreshed under `$MERMAID/metadata/` when `-p` is omitted or set
 to `processed`. For any other `-p` value, `waveforms/` and `metadata/` are
 created inside the specified processed directory. The metadata mirror groups
-files by type: GeoCSV as `<instrument_id>.geocsv`, GPS as
+files by type: GeoCSV as `<instrument_id>.csv`, GPS as
 `<instrument_id>.gps.txt` and `<instrument_id>.gps.csv`, and automaid and
 mseed2sac metadata CSVs under their respective directories. Duplicate
 waveform or metadata mirror filenames cause processing to fail.

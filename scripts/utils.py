@@ -668,7 +668,7 @@ def rebuild_processed_mirrors(processed_path, mirror_base_path):
                 relative_parts = source.relative_to(processed_dir).parts
                 if len(relative_parts) < 2:
                     raise ValueError(f"Metadata has no instrument directory: {source}")
-                link_name = f"{relative_parts[0]}.geocsv"
+                link_name = f"{relative_parts[0]}.csv"
             elif filename in {"gps.txt", "gps.csv"}:
                 mirror = "metadata/gps"
                 relative_parts = source.relative_to(processed_dir).parts

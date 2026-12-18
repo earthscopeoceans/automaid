@@ -24,7 +24,7 @@ Its outputs include seismic data products, plots, and metadata. After each run,
 it refreshes flat symlink directories containing links to every matching
 waveform file found under the processed directory, plus metadata symlink
 directories grouped by type. GeoCSV `geo_DET_REQ.csv` files are linked as
-`<instrument_id>.geocsv`; `gps.txt` and `gps.csv` become
+`<instrument_id>.csv`; `gps.txt` and `gps.csv` become
 `<instrument_id>.gps.txt` and `<instrument_id>.gps.csv`. Automaid and mseed2sac
 metadata CSVs are also mirrored under their respective directories. With `-p`
 omitted or set to `processed`, mirrors are under `$MERMAID/`; with any other
