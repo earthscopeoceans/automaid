@@ -212,10 +212,12 @@ the producer's correction helper.
   assessment. Acceptance limits belong to end users. The reviewed P0016 cycle
   had a 6.6 km jump over 639 seconds and a 14.7 km extrapolation of the descent
   crossing. A P0012 ascent leg extrapolated approximately 9.8 km over 8.6 hours.
-- What are the firmware-specific synchronization epoch, reset sequence,
-  residual pre-dive offset and behavior during reboots? The current recording
-  model assumes continuity between its selected GPS anchors and a successful
-  pre-dive reset. Year/month drift components use approximate durations.
+- What are the residual pre-dive offset and clock behavior during reboots?
+  The current recording model assumes continuity between its selected GPS
+  anchors and a successful pre-dive reset. Year/month drift components use
+  approximate durations.
+  The normal synchronization sequence is described in
+  [GPS fixes and clock synchronization](gps-clock-synchronization.md).
 - Which source sampling frequency describes acquisition for historical REQ
   recordings? The P0006 event-header and acquisition-environment values differ.
   Verify sample-offset indexing, zero-based DET trigger indexing, wavelet

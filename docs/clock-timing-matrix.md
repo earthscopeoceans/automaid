@@ -2,15 +2,21 @@
 
 # Clock timing matrix
 
-Use **`t_mer` = uncorrected MERMAID time** and **`t_gps` = GPS-reference time for the same instant**.
+Use **`t_mer` = uncorrected acquisition-board (MERMAID) time** and
+**`t_gps` = GPS-reference time for the same instant**.
 
-For GPS rows, these describe the synchronization measurement. For Recording
+For GPS rows, these describe the earlier acquisition-board synchronization
+measurement, including when its drift is relayed in a later LOG GPS observation.
+During normal synchronization, both MER and LOG GPS position epochs are
+GPS-synchronized. See
+[GPS fixes and clock synchronization](gps-clock-synchronization.md) for the
+two-board sequence and observation provenance. For Recording
 rows, use the original recording's first sample; its `t_gps` is **estimated**
 through the existing clock-correction model. The GeoCSV names below are the
 development rc2 names; their existing source variables, values
 and signs are unchanged.
 
-| Context | Quantity | Definition | MERMAID ahead: `t_mer > t_gps` | MERMAID behind: `t_mer < t_gps` |
+| Context | Quantity | Definition | Acquisition clock ahead: `t_mer > t_gps` | Acquisition clock behind: `t_mer < t_gps` |
 | --- | --- | --- | --- | --- |
 | GPS | `gps.clockdrift` — manual's drift | `t_gps - t_mer` | Negative | Positive |
 | GPS | `gps.mseed_time_delay` | `t_mer - t_gps` | Positive | Negative |
@@ -35,8 +41,8 @@ A concrete sign check, illustrative rather than measured data:
 
 | Case | `t_mer` | `t_gps` | Manual drift | `clock_offset` | `time_correction_applied` |
 | --- | --- | --- | --- | --- | --- |
-| MERMAID ahead | `12:00:02` | `12:00:00` | `-2 s` | `+2 s` | `-2 s` |
-| MERMAID behind | `11:59:58` | `12:00:00` | `+2 s` | `-2 s` | `+2 s` |
+| Acquisition clock ahead | `12:00:02` | `12:00:00` | `-2 s` | `+2 s` | `-2 s` |
+| Acquisition clock behind | `11:59:58` | `12:00:00` | `+2 s` | `-2 s` | `+2 s` |
 
 ## Sources and limits
 
@@ -73,8 +79,8 @@ fail. The initial record count is inferred from file size and first-record
 length, making mixed record lengths unsafe. Read-back does not establish
 support for those inputs. These limitations require a separately scoped fix.
 
-Clock drift means accumulated GPS-minus-instrument offset, not GPS oscillator
-rate error. `mseed_time_delay` is an internal clock-offset variable, not a named
+Clock drift here means accumulated GPS-minus-acquisition-board clock offset.
+`mseed_time_delay` is an internal clock-offset variable, not a named
 MiniSEED fixed-header field or SEED Blockette 57 filter delay. Positive
 fixed-header correction moves a timestamp later; Blockette 57 uses a distinct
 filter-correction convention. Recording corrections do not alter GPS, pressure

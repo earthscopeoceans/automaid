@@ -89,6 +89,11 @@ Stats. `time_correction_applied` is `event.mseed_time_correction`, already added
 to the uncorrected start. GPS `clock_offset` is
 `gps.mseed_time_delay = -gps.clockdrift`.
 Never apply the correction a second time. See the [clock matrix](clock-timing-matrix.md).
+Each MER or LOG GPS row retains its own source position epoch and coordinates.
+Both epochs are GPS-synchronized under normal instrument operation. The
+`clock_offset`, when available, describes the earlier acquisition-board
+synchronization for both corresponding GPS observations.
+See [GPS fixes and clock synchronization](gps-clock-synchronization.md).
 Six-digit UTC formatting rounds to the nearest microsecond with decimal ties
 to even; display width does not establish clock accuracy.
 
